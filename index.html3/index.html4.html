@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أرشيف 11 ديسمبر - صحيفة كلاسيكية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Roboto+Slab:wght@100..900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+:root {
+    --board-max-width: 900px; 
+    --note-width: 150px;
+    --note-height: 160px;
+}
+
+/* The Board Container */
+.board {
+    width: 100%;
+    max-width: var(--board-max-width);
+    height: 400px; /* set the height you want */
+    background-image: url('images/board.jpg');
+    background-color: #FFF9EC;
+    background-size: cover; /* fills the container */
+    background-position: center center;
+    position: relative;
+    overflow: hidden;
+    margin: 0 auto;
+    border: none;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.1);
+}
+
+.board-text {
+    font-weight: 900;
+    position: absolute;
+    top: 4%;
+    right: 23%;
+    width: 53%;
+    height: auto;
+    max-height: 80%;
+    overflow: visible;
+    padding: 7px;
+    background: none;
+    border-radius: 6px;
+    
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: #2f2a25;
+    text-align: right;
+    direction: rtl;
+    
+    pointer-events: auto;       /* so it can detect hover */
+    
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* smooth effect */
+}
+
+/* Hover effect: zoom out slightly */
+.board-text:hover {
+    transform: scale(1.1);     
+    /* optional shadow for effect */
+    box-shadow: none;
+    z-index: 20;
+}
+
+
+
+/* Medium+ screens → keep 16/9 ratio */
+@media (min-width: 768px) {
+    .board {
+        aspect-ratio: 16/9;
+        height: auto; /* height adjusts to width */
+    }
+}
+
+
+/* The Sticky Note (Polaroid) */
+.note {
+    --x: 50%;
+    --y: 50%;
+    --r: 0deg;
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--note-width);
+    height: var(--note-height);
+    transform: translate(-50%, -50%) rotate(var(--r)) scale(1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border-radius: 4px;
+    cursor: pointer;
+    z-index: 10;
+    box-shadow: 2px 4px 8px rgba(0,0,0,0.2);
+    background: #FFF9EC;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 8px 25px 8px; /* Extra bottom padding for polaroid look */
+    border: 1px solid #ddd;
+}
+
+.note img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none; /* Prevents image dragging */
+}
+
+/* Hover Effects */
+.note:hover, .note:focus, .note.hover-touch {
+    transform: translate(-50%, -50%) rotate(var(--r)) scale(1.2); /* Zoom in slightly */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    z-index: 50; /* Bring to front */
+    outline: none;
+}
+
+/* The "Tape" Effect */
+.note::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -8px;
+    transform: translateX(-50%) rotate(-2deg);
+    width: 30%;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.4); /* Masking tape look */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+@media (max-width: 700px) {
+    :root { --note-width: 120px; --note-height: 100px; }
+}
+        /* تطبيق الخطوط والألوان العامة على الجسم */
+        body {
+            font-family: 'Roboto Slab', serif;
+            background-color: #FFF9EC; /* paper */
+            color: #1C1509; /* ink */
+            scroll-behavior: smooth; /* لتفعيل التمرير السلس */
+        }
+        h1, h2, h3, h4, h5, .font-playfair {
+            font-family: 'Playfair Display', serif;
+            color: #1C1509; /* ink */
+        }
+        /* تصميم الشريط الزخرفي الفاصل */
+        .newspaper-divider {
+            height: 2px;
+            background-color: #9B9B85; /* grullo */
+            margin: 1.5rem 0;
+        }
+        /* تأثير الكتابة/التظليل للعناوين الكبيرة */
+        .heading-shadow {
+            text-shadow: 1px 1px 1px rgba(28, 21, 9, 0.2);
+        }
+        /* تصميم خط الزمن الزخرفي */
+        .timeline-item {
+            position: relative;
+            padding-right: 2rem;
+            margin-bottom: 2rem;
+            border-right: 2px solid #4D4332; /* dark-lava */
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            top: 0.5rem;
+            right: -8px;
+            width: 14px;
+            height: 14px;
+            background-color: #4D4332; /* dark-lava */
+            border-radius: 50%;
+            border: 3px solid #FFF9EC; /* paper */
+        }
+        
+        /* ------------------------------------------------------------------ */
+        /* أنماط تأثير الميلان ثلاثي الأبعاد (3D Tilt Effect Styles) */
+        /* ------------------------------------------------------------------ */
+
+    /* الحاوية التي تتحكم في الحجم */
+.tilt-wrapper {
+    position: relative;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    perspective: 1000px;
+}
+
+/* small screens → الطبيعي */
+@media (max-width: 767px) {
+    .tilt-wrapper {
+        aspect-ratio: auto; /* natural height */
+        max-width: 100%;     /* full width */
+        height: auto;
+    }
+}
+
+/* medium+ screens → 16/9 */
+@media (min-width: 768px) {
+    .tilt-wrapper {
+        aspect-ratio: 16 / 9; /* cinematic ratio */
+        max-width: 900px;     /* adjust as you like */
+        height: auto;
+    }
+}
+
+        /* شبكة مناطق الهوفر (5x5) */
+        .tilt-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            grid-template-rows: repeat(5, 1fr);
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        /* منطقة الهوفر المخفية */
+        .tilt-area {
+            position: relative;
+            z-index: 2; /* لضمان أن مناطق الهوفر فوق الصورة */
+        }
+
+        /* عنصر الصورة الذي سيتحرك (مخفي تحت شبكة الهوفر) */
+        .tilt-image {
+            width: 100%;
+            height: 100%;
+            border-radius: 5px;
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2); /* ظل ناعم */
+            position: absolute;
+            top: 0;
+            right: 0; /* تم التعديل ليتناسب مع RTL */
+            transition: transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* انتقال سلس */
+            transform-style: preserve-3d;
+            pointer-events: none; /* يسمح بالمرور إلى مناطق الهوفر */
+        }
+
+        /* تعريف صور Placeholder للخلفيات */
+        .image-paix { background-image: url('https://placehold.co/300x200/4D4332/FFF9EC?text=صورة+تاريخية'); }
+        .image-protest { background-image: url('https://placehold.co/300x200/743014/FFF9EC?text=مظاهرة+الجزائر'); }
+        .image-pic { background-image: url('https://placehold.co/300x200/9B9B85/1C1509?text=السيادة+الوطنية'); }
+        .image-cruel { background-image: url('https://placehold.co/300x200/84593d/FFF9EC?text=أرشيف+القمع'); }
+        .image-yes { background-image: url('https://placehold.co/300x200/3c1b0f/FFF9EC?text=نتائج+المظاهرات'); }
+        
+        /* قواعد التحويل عند المرور فوق مناطق الشبكة (5x5 = 25 قاعدة) */
+        /* Row 1 (Top) */
+        .tilt-area:nth-child(1):hover ~ .tilt-image { transform: perspective(1000px) rotateX(15.0deg) rotateY(-15.0deg) scale(1.03); }
+        .tilt-area:nth-child(2):hover ~ .tilt-image { transform: perspective(1000px) rotateX(15.0deg) rotateY(-7.5deg) scale(1.03); }
+        .tilt-area:nth-child(3):hover ~ .tilt-image { transform: perspective(1000px) rotateX(15.0deg) rotateY(0.0deg) scale(1.03); }
+        .tilt-area:nth-child(4):hover ~ .tilt-image { transform: perspective(1000px) rotateX(15.0deg) rotateY(7.5deg) scale(1.03); }
+        .tilt-area:nth-child(5):hover ~ .tilt-image { transform: perspective(1000px) rotateX(15.0deg) rotateY(15.0deg) scale(1.03); }
+
+        /* Row 2 */
+        .tilt-area:nth-child(6):hover ~ .tilt-image { transform: perspective(1000px) rotateX(7.5deg) rotateY(-15.0deg) scale(1.03); }
+        .tilt-area:nth-child(7):hover ~ .tilt-image { transform: perspective(1000px) rotateX(7.5deg) rotateY(-7.5deg) scale(1.03); }
+        .tilt-area:nth-child(8):hover ~ .tilt-image { transform: perspective(1000px) rotateX(7.5deg) rotateY(0.0deg) scale(1.03); }
+        .tilt-area:nth-child(9):hover ~ .tilt-image { transform: perspective(1000px) rotateX(7.5deg) rotateY(7.5deg) scale(1.03); }
+        .tilt-area:nth-child(10):hover ~ .tilt-image { transform: perspective(1000px) rotateX(7.5deg) rotateY(15.0deg) scale(1.03); }
+
+        /* Row 3 (Center Row) */
+        .tilt-area:nth-child(11):hover ~ .tilt-image { transform: perspective(1000px) rotateX(0.0deg) rotateY(-15.0deg) scale(1.05); }
+        .tilt-area:nth-child(12):hover ~ .tilt-image { transform: perspective(1000px) rotateX(0.0deg) rotateY(-7.5deg) scale(1.05); }
+        .tilt-area:nth-child(13):hover ~ .tilt-image { transform: perspective(1000px) scale(1.08); } /* Center Pop */
+        .tilt-area:nth-child(14):hover ~ .tilt-image { transform: perspective(1000px) rotateX(0.0deg) rotateY(7.5deg) scale(1.05); }
+        .tilt-area:nth-child(15):hover ~ .tilt-image { transform: perspective(1000px) rotateX(0.0deg) rotateY(15.0deg) scale(1.05); }
+
+        /* Row 4 */
+        .tilt-area:nth-child(16):hover ~ .tilt-image { transform: perspective(1000px) rotateX(-7.5deg) rotateY(-15.0deg) scale(1.03); }
+        .tilt-area:nth-child(17):hover ~ .tilt-image { transform: perspective(1000px) rotateX(-7.5deg) rotateY(-7.5deg) scale(1.03); }
+        .tilt-area:nth-child(18):hover ~ .tilt-image { transform: perspective(1000px) rotateX(-7.5deg) rotateY(0.0deg) scale(1.03); }
+        .tilt-area:nth-child(19):hover ~ .tilt-image { transform: perspective(1000px) rotateX(-7.5deg) rotateY(7.5deg) scale(1.03); }
+        .tilt-area:nth-child(20):hover ~ .tilt-image { transform: perspective(1000px) rotateX(-7.5deg) rotateY(15.0deg) scale(1.03); }
+
+        /* Row 5 (Bottom) */
+        .tilt-area:nth-child(21):hover ~ .tilt-image { transform: perspective(1000px) rotateX(-15.0deg) rotateY(-15.0deg) scale(1.03); }
+        .tilt-area:nth-child(22):hover ~ .tilt-image { transform: perspective(1000px) rotateX(-15.0deg) rotateY(-7.5deg) scale(1.03); }
+        .tilt-area:nth-child(23):hover ~ .tilt-image { transform: perspective(1000px) rotateX(-15.0deg) rotateY(0.0deg) scale(1.03); }
+        .tilt-area:nth-child(24):hover ~ .tilt-image { transform: perspective(1000px) rotateX(-15.0deg) rotateY(7.5deg) scale(1.03); }
+        .tilt-area:nth-child(25):hover ~ .tilt-image { transform: perspective(1000px) rotateX(-15.0deg) rotateY(15.0deg) scale(1.03); }
+    </style>
+    <script>
+        tailwind.config = {
+          theme: {
+            extend: {
+              colors: {
+                'ink': '#1C1509',
+                'dark-lava': '#4D4332',
+                'grullo': '#9B9B85',
+                'paper': '#FFF9EC',
+                'mocca': '#84593d',
+                'caramel': '#ab7743',
+                'almond': '#b7957f',
+                'wood': '#3c1b0f',
+                'leaf': '#868859',
+                'toasted-caramel': '#84592b',
+                'spiced-wine': '#743014',
+                'cowhide-cocoa': '#442d1c',
+              },
+              fontFamily: {
+                'playfair': ['Playfair Display', 'serif'],
+                'roboto-slab': ['Roboto Slab', 'serif'],
+              }
+            }
+          }
+        }
+    </script>
+</head> 
+<script>
+    const tiltWrappers = document.querySelectorAll('.tilt-wrapper');
+    tiltWrappers.forEach(wrapper => {
+        const image = wrapper.querySelector('.tilt-image');
+        wrapper.addEventListener('mousemove', (e) => {
+            const rect = wrapper.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = ((y - centerY) / centerY) * 10; // max 10deg
+            const rotateY = ((x - centerX) / centerX) * 10;
+            image.style.transform = `perspective(1000px) rotateX(${-rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
+        });
+        wrapper.addEventListener('mouseleave', () => {
+            image.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)';
+        });
+    });
+</script>
+
+<body class="bg-paper text-ink min-h-screen pt-16">
+
+    <nav id="navbar" class="fixed top-0 left-0 w-full text-right bg-ink text-paper z-50 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                
+                <div class="flex-shrink-0">
+                    <a href="#" class="font-playfair text-2xl font-bold cursor-pointer">
+                        <span class="text-paper">أرشيف الجزائر</span>
+                    </a>
+                </div>
+
+                <div class="hidden md:flex space-x-6 space-x-reverse text-sm">
+                    <a href="#hero" class="hover:text-grullo transition">الرئيسية</a>
+                    <a href="#article" class="hover:text-grullo transition">الكتاب الرقمي</a>
+                    <a href="#timeline" class="hover:text-grullo transition">المسار الزمني</a>
+                    <a href="#gallery" class="hover:text-grullo transition">معرض الصور</a>
+                </div>
+
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="focus:outline-none p-2 rounded-md hover:bg-dark-lava">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="md:hidden hidden bg-ink/90">
+            <div class="px-2 pt-2 pb-4 space-y-1 text-sm text-right">
+                <a href="#hero" class="block px-3 py-2 rounded-md hover:bg-dark-lava hover:text-paper transition">الرئيسية</a>
+                <a href="#article" class="block px-3 py-2 rounded-md hover:bg-dark-lava hover:text-paper transition">المقال</a>
+                <a href="#timeline" class="block px-3 py-2 rounded-md hover:bg-dark-lava hover:text-paper transition">المسار الزمني</a>
+                <a href="#gallery" class="block px-3 py-2 rounded-md hover:bg-dark-lava hover:text-paper transition">معرض الصور</a>
+            </div>
+        </div>
+    </nav>
+    
+    <section id="hero" class="max-w-7xl mx-auto px-6 lg:px-8 pt-4">
+
+        <div class="flex justify-between items-center text-xs font-roboto-slab border-b-2 border-ink pb-1">
+            <div class="text-right font-playfair text-base font-bold text-toasted-caramel">ملحمة شعب أراد الحياة</div>
+            <div class="text-center font-playfair text-base font-bold text-dark-lava">ALGERIA, SUNDAY, DECEMBER 11, 1960</div>
+            <div class="text-left font-playfair text-base font-bold text-leaf">DIGITAL ARTICLE </div>
+        </div>
+
+        <div class="text-center my-4 border-b border-grullo pb-4">
+            <h1 class="text-6xl md:text-8xl font-playfair font-black text-mocca heading-shadow">
+                مظاهرات 11 ديسمبر 1960
+            </h1>
+            <p class="text-xl md:text-3xl font-playfair mt-2 text-domino">
+                عندما اختار الجزائريون سلوك درب الحرية والطرْق على بابها، كانوا على يقين، كما قال أحمد شوقي بأنّ:
+            </p> <p class="text-2xl md:text-4xl font-playfair font-bold mt-4 mb-4 text-leaf italic"> 
+                "للحرية الحمراء باب   بكلّ يد مضرجة يدقٌّ" 
+            </p>
+            <p class="text-base mt-1 text-dark-lava">
+                "تُعدّ مظاهرات 11 ديسمبر 1960 المجيدة، محطة حاسمة وفارقة في تاريخ الكفاح الوطني، ومسمارًا أخيرًا في وضع حد  لمشروع الاحتلال الفرنسي الذي جثم على أرضنا أكثر من قرن. لقد كانت هذه الانتفاضة الشعبية العارمة، التي عمت شوارع الجزائر العاصمة وكبرى المدن، تعبيرًا لا لبس فيه عن الإرادة المطلقة للشعب الجزائري في افتكاك حريته واسترداد سيادته كاملة غير منقوصة.
+                لقد أسقطت هذه المظاهرات، التي واجهت وحشية استعمارية مطولة، كل الأوهام التي كان يراهن عليها جنرالات فرنسا وعلى رأسهم ديغول؛ حيث بددت محاولاته اليائسة لفرض حلول استعمارية جزئية، وأثبتت للعالم أن خيار الشعب الجزائري الوحيد هو الاستقلال التام والسيادة الوطنية. لم تكن هذه الأحداث مجرد 'تحول' بل كانت تتويجًا لتضحيات سنوات طويلة، وأعلنت بداية العد التنازلي لإجبار فرنسا على الاعتراف بحقيقة انتصار الثورة."
+
+            </p>
+        </div>
+
+    </section>
+       <section id="article" class="px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+        
+        <div class="border-4 border-dark-lava shadow-2xl p-6 bg-white/50 relative h-auto pb-12">
+            
+            <div class="text-center mb-8">
+                <h3 class="font-playfair font-bold text-3xl text-dark-lava mb-2">
+                    الكتاب الرقمي: لمحة من الماضي: 
+                </h3>
+                <p class="font-playfair font-medium text-xl text-ink/80">
+                   من يوميات شهيد جزائري .
+                </p>
+            </div>
+
+            <div class="flex justify-center">
+                <div class="board" id="board">
+                    <div class="board-text">
+                         <span style="display: block; text-align: center;"><br>
+                     المكان: الجزائر العاصمة، قلب الشارع.<br>
+                       <span style="display: block; text-align: center;">
+                     الزمن: العصر، قبيل مغيب شمس العزة.
+                      <br>
+                     لم أكن أعلم أن الحناجر يمكن أن تحمل كل هذا النور.
+ <br>
+الهواء هنا ليس هواء، إنه مزيج من الدخان والصراخ، ورائحة البارود، وشيء أقدس من كل ذلك: رائحة الجزائر وهي تسترد أنفاسها. منذ الفجر، ونحن نتدفق. لم نخرج لنتظاهر،                      
+خرجنا لنؤكد أننا أحياء، وأن هذا التراب لنا.
+
+كنت أرى الإيمان في عيون النساء اللواتي تقدمن الصفوف، يرفعن أعلاماً خيّطت بالسر، كأنهن يحملن النجوم بين أيديهن. الهتاف يمزق السكون: "تحيا الجزائر حرة!" كانت صيحة واحدة، لكنها حملت صوت مليون ونصف شهيد من قبلنا. شعرتُ حينها أن كل من سقط عاد ليقف بجانبنا اليوم.
+
+أصواتهم الآن قريبة، زيهم الغريب يتقدم ببطء، يحملون العنف في نظراتهم. نعم، هم يملكون البنادق، ونحن لا نملك إلا صدورنا وأعلامنا. لكن الفرق شاسع: بندقيتهم تخفي خوفاً، وصدورنا تخفي وطناً.
+ <br>
+أشعر ببرودة الرصاص الذي بدأ ينثر حولنا، لكن العرق الذي يبلل جبهتي هو عرق الخجل لو أنني لم أخرج.
+ <br>
+قد لا أعود لأرى شمس الغد. قد يُغلق هذا الدفتر على هذا السطر. فليكن! إذا سقطت، فاعلموا يا أبناء جيلي والأجيال القادمة، أنني لم أمت، بل أصبحت جزءاً من الأرض التي قاتلتُ لأجلها.
+ <br>
+رسالتي الأخيرة:
+ <br>
+الحرية لم تكن حبراً على ورق، بل كانت دماً يُسفك في سبيل الكرامة. لا تدعوا الشجرة التي ارتوت اليوم تجف غداً.  <br>حافظوا على الأمانة. لا تنسوا ضحكات اليوم، ولا دموعه، ولا صرخاته.
+
+أنا ذاهب لأكون شاهداً، فكونوا أنتم الورثة الصادقين.
+
+وداعاً أيها الدفتر الشاهد. وداعاً يا وطني، أنت الآن في القلب لا في الأوراق.
+                        <br>
+                     الله أكبر.
+                    </div>
+
+                    <button class="note" style="--x:14%; --y:23%; --r:-12deg;" aria-label="Journal Page">
+                        <img src="images/photo1.jpg" alt="يوميات شهيد">
+                    </button>
+
+                    <button class="note" style="--x:89%; --y:23%; --r:8deg;" aria-label="Protest Crowd">
+                        <img src="images/photo2.jpg" alt="مظاهرات">
+                    </button>
+                    <button class="note" style="--x:87%; --y:76%; --r:8deg;" aria-label="Protest">
+                        <img src="images/photo6.jpg" alt="مظاهرات">
+                    </button>
+                     <button class="note" style="--x:14%; --y:76%; --r:-12deg;" aria-label="Journal Page">
+                        <img src="images/photo5.jpg" alt="يوميات شهيد">
+                    </button>
+
+                    <button class="note" style="--x:14%; --y:48%; --r:8deg;" aria-label="Document">
+                        <img src="images/photo3.jpg" alt="وثيقة">
+                    </button>
+
+                    <button class="note" style="--x:86%; --y:48%; --r:-12deg;" aria-label="Victory">
+                        <img src="images/photo4.jpg" alt="الانتصار">
+                    </button>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<section id="timeline" class="max-w-7xl mx-auto px-6 lg:px-8 pt-6 md:pt-8 pb-12 md:pb-16 border-t border-grullo">
+    
+    <h2 class="text-4xl font-playfair font-bold text-center text-caramel mb-10">
+        المسار الزمني للأحداث
+    </h2>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+        
+        <div class="space-y-8">
+            <div class="timeline-item">
+                <h4 class="font-playfair font-bold text-xl text-leaf">19 ديسمبر 1959: القرار الدولي (خلفية)</h4>
+                <p class="text-sm text-ink/90">
+                    الخلفية الدولية: صدور قرار من الأمم المتحدة يدعو إلى تقرير المصير للشعب الجزائري، وهو ما عزز من موقف الثورة دولياً وشجع الشعب على رفض أي حلول استعمارية.
+                </p>
+            </div>
+            <div class="timeline-item">
+                <h4 class="font-playfair font-bold text-xl text-leaf">ديسمبر 1960: وصول ديغول والتحضير </h4>
+                <p class="text-sm text-ink/90">
+                    الرئيس الفرنسي شارل ديغول يصل إلى الجزائر في محاولة لفرض رؤيته لمستقبل البلاد ضمن الإطار الفرنسي وإنشاء "القوة الثالثة".
+
+                    التعبئة السرية لجبهة التحرير الوطني (FLN) والقاعدة الشعبية لمواجهة محاولات التضليل والضغط الاستعماري.
+                </p>
+            </div>
+            <div class="timeline-item">
+                <h4 class="font-playfair font-bold text-xl text-leaf">10 ديسمبر 1960: الشرارة الأولى</h4>
+                <p class="text-sm text-ink/90">
+                    بداية أولى الاحتكاكات والمناوشات بين المتظاهرين الجزائريين وأنصار الاستعمار والمستوطنين، خصوصًا في الأحياء التي تضم تركيزاً عالياً من الأوروبيين، احتجاجاً على زيارة ديغول.
+                </p>
+            </div>
+            <div class="timeline-item">
+                <h4 class="font-playfair font-bold text-xl text-leaf">11 ديسمبر 1960: اندلاع المظاهرات الكبرى</h4>
+                <p class="text-sm text-ink/90">
+                    موجة عارمة من الاحتجاجات تضرب المدن الرئيسية، خاصة الجزائر العاصمة (الأحياء الشعبية مثل بلكور والمَدَنِي)، مطالبة بالاستقلال الكامل ورافضة لسياسة ديغول.
+
+                    الجماهير ترفع العلم الوطني الجزائري لأول مرة بشكل مكثف في وضح النهار بالمدن، معلنة الدعم المطلق للثورة..
+                </p>
+            </div>
+            <div class="timeline-item">
+                <h4 class="font-playfair font-bold text-xl text-leaf">12-13 ديسمبر 1960: تصاعد القمع</h4>
+                <p class="text-sm text-ink/90">
+                    لقوات الفرنسية تواجه المتظاهرين بـقمع وحشي، يسفر عن سقوط العديد من الشهداء والجرحى المدنيين العزل.
+
+                    توسع رقعة المظاهرات لتشمل مدناً أخرى مثل وهران وقسنطينة، مؤكدة على وحدة الصف الوطني.
+                </p>
+            </div>
+            <div class="timeline-item">
+                <h4 class="font-playfair font-bold text-xl text-leaf">أواخر ديسمبر 1960: التأثير السياسي والدولي</h4>
+                <p class="text-sm text-ink/90">
+                    فشل ديغول في احتواء الأزمة واضطراره لتغيير خطابه السياسي، والتخلي عن دعم "الجزائر فرنسية".
+
+                    ازدياد الدعم العالمي لقضية الجزائر في الأمم المتحدة، وتصاعد عزلة فرنسا الدولية.
+
+                    التحول النهائي نحو حتمية المفاوضات مع الممثل الشرعي الوحيد، مما مهد الطريق لـاتفاقيات إيفيان
+                </p>
+            </div>
+        </div>
+
+        <div class="flex flex-col justify-center items-center p-6 border border-grullo bg-white/50 shadow-md">
+            <h4 class="text-2xl font-playfair font-bold text-center mb-4 text-spiced-wine">
+                التحول الجذري
+            </h4>
+            <p class="text-base text-ink/90 text-center mb-6"> 
+                كانت مظاهرات 11 ديسمبر 1960 النقطة الفاصلة التي أثبتت أن الشعب موحد وراء الثورة، وغيرت مسار الدبلوماسية الدولية لصالح الجزائر.
+            </p> 
+            <h4 class="text-2xl font-playfair font-bold text-center mb-4 text-toasted-caramel"> 
+                التحول في العقلية الجزائرية (كسر حاجز الخوف)
+            </h4>
+            <p class="text-base text-ink/90 text-center">
+                وحدة الهدف: بعد ست سنوات من الثورة المسلحة، كان هناك نضج شعبي كامل وإيمان مطلق بأن الاستقلال هو الخيار الوحيد. تم تجاوز مرحلة التردد والبحث عن حلول وسط بشكل نهائي.
+
+                ثقة الشعب في الثورة: أظهرت جبهة التحرير الوطني قدرة هائلة على الصمود العسكري والسياسي، مما منح الجماهير المدنية الثقة لكسر حاجز الخوف والنزول إلى الشوارع في تحدٍ مباشر وعلني لسلطة الاحتلال.
+
+                استخدام الهوية: شهدت المظاهرات رفع العلم الوطني (الجزائري) بشكل جماهيري ولأول مرة بهذه الكثافة في المدن الكبرى، مما حول المظاهرات إلى استعراض للسيادة الوطنية المنشودة بدلاً من مجرد احتجاج.
+            </p>
+            <div class="tilt-wrapper mt-6">
+                <div class="tilt-grid">
+                    <div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div>
+                    <div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div>
+                    <div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div>
+                    <div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div>
+                    <div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div>
+
+                    <div class="tilt-image border border-dark-lava">
+                        <img src="images/paix.jpg" alt="خريطة تاريخية" class="w-full h-full object-cover" />
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+    <div class="newspaper-divider max-w-7xl mx-auto px-6 lg:px-8"></div>
+
+    <section id="gallery" class="max-w-7xl mx-auto px-6 lg:px-8 py-12 md:py-16">
+        
+        <h2 class="text-4xl font-playfair font-bold text-center text-almond mb-10">
+            معرض الصور والوثائق
+        </h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+            <div class="border border-dark-lava p-3 shadow-md bg-white">
+                <!-- الصورة الأولى: دوافع المظاهرات -->
+                <div class="tilt-wrapper mb-3">
+                    <div class="tilt-grid">
+                       <!-- 25 منطقة هوفر -->
+                     <div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div>
+                     <div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div>
+                     <div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div>
+                     <div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div>
+                     <div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div>
+
+                     <!-- عنصر الصورة الفعلي -->
+                     <div class="tilt-image border border-dark-lava">
+                     <img src="images/protest.jpg" alt="صورة أرشيفية 2" class="w-full h-full object-cover" />
+                     </div>
+
+                    </div>
+                </div>
+                <h4 class="font-playfair font-semibold text-lg text-mocca text-center">دوافع المظاهرات: </h4>
+                <p class="text-xs text-ink/80 text-right mt-1">
+                    اندلعت مظاهرات 11 ديسمبر 1960 كرفض قاطع للمناورات الاستعمارية الفرنسية التي سعت لفرض "الجزائر فرنسية" أو حلول إدماجية ناقصة، متجاهلة التضحيات الكبرى للثورة. كان الدافع الأساسي هو الإصرار المطلق للشعب الجزائري على الاستقلال التام والسيادة الوطنية الكاملة، وتقديم دعم شعبي حاسم لجبهة التحرير الوطني، وإسقاط وهم قبول أي "خيار ثالث" بين الاحتلال والحرية.
+
+                    لقد جاءت هذه الانتفاضة الجماهيرية العفوية بالتزامن مع زيارة الرئيس الفرنسي شارل ديغول للجزائر، وكانت بمثابة رد مباشر وصريح على محاولاته لتمرير مشروع "التقسيم والإدماج" وعزل جبهة التحرير الوطني عن قاعدتها الشعبية. كانت المظاهرات رسالة دامغة تؤكد للعالم أن الشعب الجزائري كتلة واحدة خلف الثورة، وأن زمن السيطرة الفرنسية قد ولى إلى غير رجعة، مما حتم على ديغول تغيير خطابه لاحقًا والتوجه نحو المفاوضات الجادة.
+                </p>
+                <!-- الصورة الثانية في نفس العمود -->
+                <div class="tilt-wrapper mt-3">
+                    <div class="tilt-grid">
+                        <!-- 25 منطقة هوفر -->
+                        <div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div>
+                        <div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div>
+                        <div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div>
+                        <div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div>
+                        <div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div>
+                        
+                        <!-- عنصر الصورة الفعلي -->
+                        <div class="tilt-image border border-dark-lava">
+                        <img src="images/pic.jpg" alt="صورة أرشيفية 2" class="w-full h-full object-cover" />
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="border border-dark-lava p-3 shadow-md bg-white">
+                <!-- الصورة الثالثة: سجلات حرب التحرير -->
+                <div class="tilt-wrapper mb-3">
+                    <div class="tilt-grid">
+                        <!-- 25 منطقة هوفر -->
+                        <div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div>
+                        <div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div>
+                        <div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div>
+                        <div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div>
+                        <div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div>
+                        
+                        <!-- عنصر الصورة الفعلي -->
+                        <div class="tilt-image border border-dark-lava">
+                        <img src="images/cruel.jpg" alt="صورة أرشيفية 3" class="w-full h-full object-cover" />
+                        </div>
+
+                    </div>
+                </div>
+                <h4 class="font-playfair font-semibold text-lg text-mocca text-center"> من سجلات حرب التحرير المجيدة: </h4>
+                <p class="text-xs text-ink/80 text-right mt-1">
+                    رغم أن مظاهرات 11 ديسمبر 1960 كانت عملاً شعبياً سلمياً في المدن، إلا أن هذه الصورة تذكرنا بالثمن الباهظ الذي دفعته الجزائر، حيث تشكل هذه المشاهد خلفية دامية لا تنفصل عن المطالبة بالاستقلال. إن دلالة هذه الصورة في السرد الوطني تكمن في النقاط التالية:
+
+                    ثمن الاستقلال: هي دليل قاطع على حجم التضحيات الجسيمة التي قدمها الثوار الأبطال في الجبال والقرى، وهي تضحيات عززت موقف المتظاهرين في 11 ديسمبر وجعلت مطلبهم بالاستقلال حقيقة لا يمكن تجاهلها.
+
+                    فضح جرائم الاحتلال: تُعد الصورة وثيقة تاريخية تدين ممارسات الجيش الفرنسي ضد الشعب الجزائري، وتؤكد على أن الرد الاستعماري على كل أشكال النضال، سواء كان سلمياً في المدن أو عسكرياً في الجبال، كان يتمثل في القمع والقتل الممنهج.
+
+                    إلهام الأجيال: تظل هذه الصور تذكيراً لأجيال الجزائر بأن الحرية لم تُهدَ، بل افتُكت بدماء طاهرة.
+                </p>
+                 <!-- الصورة الثانية في نفس العمود -->
+                <div class="tilt-wrapper mt-3">
+                    <div class="tilt-grid">
+                        <!-- 25 منطقة هوفر -->
+                        <div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div>
+                        <div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div>
+                        <div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div>
+                        <div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div>
+                        <div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div>
+                        
+                        <!-- عنصر الصورة الفعلي -->
+                        <div class="tilt-image border border-dark-lava">
+                        <img src="images/gloire.jpg" alt="صورة أرشيفية 2" class="w-full h-full object-cover" />
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border border-dark-lava p-3 shadow-md bg-white">
+                <!-- الصورة الرابعة: النتائج الحاسمة -->
+                <div class="tilt-wrapper mb-3">
+                    <div class="tilt-grid">
+                        <!-- 25 منطقة هوفر -->
+                        <div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div>
+                        <div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div>
+                        <div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div>
+                        <div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div>
+                        <div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div>
+                        
+                       <!-- عنصر الصورة الفعلي -->
+                       <div class="tilt-image border border-dark-lava">
+                       <img src="images/yes.png" alt="صورة أرشيفية 1" class="w-full h-full object-cover" />
+                       </div>
+
+                    </div>
+                </div>
+                <h4 class="font-playfair font-semibold text-lg text-mocca text-center">النتائج الحاسمة والتأثيرات الممتدة: </h4>
+                <p class="text-xs text-ink/80 text-right mt-1">
+                    كانت عواقب مظاهرات 11 ديسمبر 1960 فاصلة ولا رجعة فيها. فقد ألزمت هذه الانتفاضة الشعبية الحكومة الفرنسية بالاعتراف بـفشل مشروعها الإدماجي وشرعية جبهة التحرير الوطني كممثل أوحد للشعب. دولياً، حظيت القضية الجزائرية بدعم هائل من الأمم المتحدة والمحافل الدولية، مما وضع فرنسا في عزلة سياسية. والأهم، أنها عجلت بشكل مباشر بفتح باب المفاوضات الجادة التي أفضت لاحقاً إلى اتفاقيات إيفيان وإعلان الاستقلال عام 1962، مؤكدة أن الإرادة الشعبية هي التي حسمت مصير الأمة.
+
+                    ملخص النتائج المبرزة:
+                    اعتراف فرنسا بالفشل: إجبار الحكومة الفرنسية على الاعتراف بفشل مخططاتها.
+
+                    تعزيز شرعية FLN: تثبيت شرعية جبهة التحرير الوطني دولياً وداخلياً.
+
+                    الدعم الدولي: كسب دعم الأمم المتحدة والمحافل الدولية.
+
+                    التعجيل بالاستقلال: التسريع بفتح المفاوضات التي أدت إلى اتفاقيات إيفيان والاستقلال النهائي.
+                </p>
+                 <!-- الصورة الثانية في نفس العمود -->
+                <div class="tilt-wrapper mt-3">
+                    <div class="tilt-grid">
+                        <!-- 25 منطقة هوفر -->
+                        <div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div>
+                        <div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div>
+                        <div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div>
+                        <div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div>
+                        <div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div><div class="tilt-area"></div>
+                        
+                        <!-- عنصر الصورة الفعلي -->
+                        <div class="tilt-image border border-dark-lava">
+                        <img src="images/pace.jpg" alt="صورة أرشيفية 2" class="w-full h-full object-cover" />
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="bg-ink text-paper text-right pt-10 pb-6 border-t-8 border-dark-lava">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+            
+            <div class="space-y-4 font-roboto-slab">
+                <h4 class="text-paper font-playfair font-semibold text-xl">أرشيف 11 ديسمبر</h4>
+                <p class="text-sm text-paper/80">
+                    موقع أرشيفي يوثّق مظاهرات 11 ديسمبر 1960، ويضم مصادر تاريخية، صوراً، شهادات، وتحليلات.
+                </p>
+            </div>
+            
+            <div class="space-y-2 font-roboto-slab">
+                <h5 class="text-paper font-playfair font-medium text-lg">روابط سريعة</h5>
+                <ul class="space-y-1 text-sm">
+                    <li><a href="#hero" class="hover:text-grullo transition">الصفحة الرئيسية</a></li>
+                    <li><a href="#timeline" class="hover:text-grullo transition">المسار الزمني</a></li>
+                    <li><a href="#gallery" class="hover:text-grullo transition">معرض الصور</a></li>
+                    <li><a href="#" class="hover:text-grullo transition">حول الموقع</a></li>
+                </ul>
+                <p class="text-xs mt-4 text-paper/60">
+                    &copy; 2025 أرشيف 11 ديسمبر. جميع الحقوق محفوظة.
+                </p>
+            </div>
+
+            <div class="space-y-4 font-roboto-slab">
+                <h5 class="text-paper font-playfair font-medium text-lg">تواصل معنا</h5>
+                <p class="text-sm text-paper/80">
+                    إذا لديك صور أرشيفية، شهادات، أو وثائق، تواصل معنا.
+                </p>
+                <a href="#" class="inline-block px-4 py-2 bg-dark-lava hover:bg-grullo text-paper text-sm rounded-none transition shadow-lg border border-paper/50">
+                    أرسل رسالة
+                </a>
+            </div>
+
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const button = document.getElementById('mobile-menu-button');
+            const menu = document.getElementById('mobile-menu');
+
+            if (button && menu) {
+                button.addEventListener('click', () => {
+                    menu.classList.toggle('hidden');
+                });
+            }
+        });
+    </script>
+    <script>
+  // Touch-friendliness for the Whiteboard
+  (function(){
+    const notes = document.querySelectorAll('.note');
+
+    function isTouch() {
+      return ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+    }
+
+    if(!isTouch()) return;
+
+    notes.forEach(n => {
+      n.addEventListener('touchstart', e => {
+        notes.forEach(x => x.classList.remove('hover-touch'));
+        n.classList.add('hover-touch');
+        e.stopPropagation();
+      }, {passive: true});
+    });
+
+    document.addEventListener('touchstart', () => {
+      notes.forEach(x => x.classList.remove('hover-touch'));
+    }, {passive: true});
+  })();
+</script>
+</body>
+</html>
